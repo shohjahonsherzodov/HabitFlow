@@ -48,7 +48,18 @@ function loginGoogle() {
       if (c && c.childElementCount === 0) {
         google.accounts.id.renderButton(c, { theme: 'outline', size: 'large', type: 'standard', text: 'signin_with' });
       }
-      google.accounts.id.prompt();
+      google.accounts.id.prompt((notification) => {
+        if (notification && notification.isNotDisplayed()) {
+          const reason = notification.getNotDisplayedReason && notification.getNotDisplayedReason();
+          if (reason) toast('⚠️ Google oynasi ko\'rsatilmadi: ' + reason);
+        } else if (notification && notification.isSkippedMoment && notification.isSkippedMoment()) {
+          const reason = notification.getSkippedReason && notification.getSkippedReason();
+          if (reason) toast('ℹ️ Google oynasi o\'tkazib yuborildi: ' + reason);
+        } else if (notification && notification.isDismissedMoment && notification.isDismissedMoment()) {
+          const reason = notification.getDismissedReason && notification.getDismissedReason();
+          if (reason) toast('ℹ️ Google oynasi yopildi: ' + reason);
+        }
+      });
       return;
     } catch {}
   }
@@ -71,6 +82,7 @@ function handleCredentialResponse(resp) {
     const name = payload.name || payload.given_name || 'Foydalanuvchi';
     const email = payload.email || '';
     const avatar = (name || 'U').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+    console.log('[Google] credential payload:', { sub: payload.sub, name, email });
     const user = { id: 'g_' + (payload.sub || Date.now()), name, email, avatar };
     localStorage.setItem('hf4_lastUser', JSON.stringify(user));
     doLogin(user);
