@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HabitFlow — Premium Habit Tracker</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="assets/css/habitflow.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <meta name="google-client-id" content="949689878982-s10hjgmh166n5vt6f3004futfj7blfet.apps.googleusercontent.com">
+</head>
+
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <!-- LANDING -->
+  <div id="landing">
+    <nav class="land-nav">
+      <div class="land-logo">
+        <div class="land-logo-icon">⚡</div>
+        <span class="land-logo-text">HabitFlow</span>
+      </div>
+      <div style="display:flex;gap:9px">
+        <button class="btn-ghost" onclick="openAuth()">Kirish</button>
+        <button class="btn-goog" onclick="openAuth()">
+          <svg class="gico" viewBox="0 0 24 24">
+            <path fill="#4285F4"
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+            <path fill="#34A853"
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+            <path fill="#FBBC05"
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" />
+            <path fill="#EA4335"
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+          </svg>
+          Google bilan kirish
+        </button>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-tag">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+        2024 yilning eng yaxshi habit trackeri
+      </div>
+      <h1>Odatlaringizni<br><span>kuchliroq</span> boshqaring</h1>
+      <p>Kunlik odatlarni kuzating, streaklar qiling, 30 kunlik hisobotlarni tahlil qiling va o'zingizning eng yaxshi
+        versiyangizga aylaning.</p>
+      <div class="hero-btns">
+        <button class="btn-hero btn-hero-main" onclick="openAuth()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          Bepul boshlash
+        </button>
+        <button class="btn-hero btn-hero-sec" onclick="openAuth()">Demo ko'rish →</button>
+      </div>
+    </div>
+
+    <div class="stats-band">
+      <div class="sb-item">
+        <div class="sb-val">50K+</div>
+        <div class="sb-lbl">Faol foydalanuvchi</div>
+      </div>
+      <div class="sb-item">
+        <div class="sb-val">2M+</div>
+        <div class="sb-lbl">Bajarilgan odat</div>
+      </div>
+      <div class="sb-item">
+        <div class="sb-val">94%</div>
+        <div class="sb-lbl">Maqsadga erishdi</div>
+      </div>
+      <div class="sb-item">
+        <div class="sb-val">4.9★</div>
+        <div class="sb-lbl">Foydalanuvchi bahosi</div>
+      </div>
+    </div>
+
+    <div class="land-section">
+      <div class="land-section-title">Nima uchun HabitFlow?</div>
+      <div class="land-section-sub">Haqiqiy natijalarga yo'naltirilgan, boshqa ilovalardan farqli</div>
+      <div class="features">
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(167,139,250,.12)">🔥</div>
+          <h3>Streak tizimi</h3>
+          <p>Ketma-ket kunlar streak ko'rsatadi. Streakingizni yo'qotmaslik motivatsiyani oshiradi.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(52,211,153,.12)">📊</div>
+          <h3>30 kunlik hisobot</h3>
+          <p>Har kuni nechta odat bajarilgan, foiz grafiklari, tendensiya tahlili va chuqur statistika.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(251,191,36,.12)">🗓</div>
+          <h3>Haftalik ko'rinish</h3>
+          <p>Har bir odat uchun oxirgi 7 kunlik progress vizual tarzda ko'rinadi.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(244,114,182,.12)">🎯</div>
+          <h3>Smart kategoriyalar</h3>
+          <p>Sog'liq, sport, o'qish, moliya, ruhiy va boshqa kategoriyalar bo'yicha saralang.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(96,165,250,.12)">🌡</div>
+          <h3>Issiqlik xaritasi</h3>
+          <p>GitHub uslubida 30 kunlik faolligingizni bir nazar bilan ko'ring.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(167,139,250,.1)">⚡</div>
+          <h3>Tezkor & Oson</h3>
+          <p>Odatlarni qo'shish, tahrirlash va o'chirish bir soniyada. Hech qanday to'siq yo'q.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="land-section" style="padding-top:0">
+      <div class="land-section-title">Foydalanuvchilar aytadi</div>
+      <div class="land-section-sub" style="margin-bottom:22px">Haqiqiy odamlar, haqiqiy natijalar</div>
+      <div class="testimonials">
+        <div class="tcard">
+          <div class="tcard-stars">★★★★★</div>
+          <p class="tcard-text">"HabitFlow bilan 3 oyda 21 ta odatni o'zlashtirdim. Grafik va hisobot tizimi zo'r!"</p>
+          <div class="tcard-author">
+            <div class="tcard-av" style="background:rgba(167,139,250,.2);color:var(--accent)">AK</div>
+            <div>
+              <div class="tcard-name">Asilbek Karimov</div>
+              <div class="tcard-role">Dasturchi · Toshkent</div>
+            </div>
+          </div>
+        </div>
+        <div class="tcard">
+          <div class="tcard-stars">★★★★★</div>
+          <p class="tcard-text">"Streak tizimi meni har kuni motivatsiya qiladi. Endi sport qilmasam bo'lmaydi!"</p>
+          <div class="tcard-author">
+            <div class="tcard-av" style="background:rgba(52,211,153,.2);color:var(--a3)">MN</div>
+            <div>
+              <div class="tcard-name">Malika Norova</div>
+              <div class="tcard-role">Shifokor · Samarqand</div>
+            </div>
+          </div>
+        </div>
+        <div class="tcard">
+          <div class="tcard-stars">★★★★★</div>
+          <p class="tcard-text">"Dizayni juda chiroyli, ishlatish oson. Boshqa habit tracker kerak emas!"</p>
+          <div class="tcard-author">
+            <div class="tcard-av" style="background:rgba(251,191,36,.2);color:var(--a4)">JY</div>
+            <div>
+              <div class="tcard-name">Jasur Yusupov</div>
+              <div class="tcard-role">Talaba · Namangan</div>
+            </div>
+          </div>
+        </div>
+        <div class="tcard">
+          <div class="tcard-stars">★★★★★</div>
+          <p class="tcard-text">"Moliya kategoriyasidagi odatlarim tufayli 2 oyda 20% ko'proq tejadim!"</p>
+          <div class="tcard-author">
+            <div class="tcard-av" style="background:rgba(96,165,250,.2);color:var(--a5)">ZA</div>
+            <div>
+              <div class="tcard-name">Zulfiya Alimova</div>
+              <div class="tcard-role">Biznes · Buxoro</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="land-cta">
+      <h2>Bugunoq boshlang 🚀</h2>
+      <p>Bepul, hech qanday karta kerak emas. 30 soniyada tayyor.</p>
+      <button class="btn-hero btn-hero-main" style="margin:0 auto" onclick="openAuth()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        Google bilan bepul kirish
+      </button>
+      <div style="font-size:11px;color:var(--text3);margin-top:12px">🔒 Ma'lumotlaringiz xavfsiz. Spam yo'q.</div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal">
+    <div class="auth-box">
+      <div class="auth-logo">⚡</div>
+      <div class="auth-title">HabitFlow'ga xush kelibsiz</div>
+      <div class="auth-sub">Odatlaringizni kuzatib boring va o'zingizning<br>eng yaxshi versiyangizga aylaning</div>
+      <div id="g-btn-container" style="margin-bottom:10px"></div>
+      <button class="btn-google" onclick="loginGoogle()">
+        <svg class="gico" viewBox="0 0 24 24">
+          <path fill="#4285F4"
+            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+          <path fill="#34A853"
+            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+          <path fill="#FBBC05"
+            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" />
+          <path fill="#EA4335"
+            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+        </svg>
+        Google bilan davom etish
+      </button>
+      <div class="auth-divider">yoki</div>
+      <button class="auth-demo" onclick="loginDemo()">Demo sifatida kirish (saqlansiz)</button>
+      <div class="auth-terms">Kirish orqali <u>Foydalanish shartlari</u> va <u>Maxfiylik siyosati</u>ga rozilik
+        bildirasiz</div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app">
+    <aside class="sidebar">
+      <div class="logo-wrap">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">HabitFlow</span>
+      </div>
+      <button class="nav-btn active" id="nav-home" onclick="showPage('home',this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span class="nav-label">Bosh sahifa</span>
+      </button>
+      <button class="nav-btn" id="nav-report" onclick="showPage('report',this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <polyline points="8 17 8 13" />
+          <polyline points="12 17 12 9" />
+          <polyline points="16 17 16 11" />
+        </svg>
+        <span class="nav-label">Hisobot</span>
+      </button>
+      <button class="nav-btn" id="nav-settings" onclick="showPage('settings',this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+        </svg>
+        <span class="nav-label">Sozlamalar</span>
+      </button>
+      <div class="nav-spacer"></div>
+      <div class="user-av" id="userAvatar" onclick="showPage('settings',document.getElementById('nav-settings'))">U
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- HOME -->
+      <div class="page active" id="page-home">
+        <div class="topbar">
+          <div>
+            <h1 id="greetText">Salom! 👋</h1>
+            <p id="topDate"></p>
+          </div>
+          <div class="topbar-r">
+            <div class="date-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg><span id="dateLabel"></span></div>
+            <button class="btn-add" onclick="openModal()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>Yangi odat</button>
+          </div>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="cat-bar" id="catBar"></div>
+        <div class="sec-hd">
+          <div class="sec-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <polyline points="9 11 12 14 22 4" />
+              <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+            </svg>Bugungi odatlar<span class="sec-badge" id="habitCount">0 ta</span></div>
+          <span id="progressText" style="font-size:12px;color:var(--text2)"></span>
+        </div>
+        <div class="hlist" id="habitsList"></div>
+        <div class="heatmap-wrap">
+          <div class="sec-hd" style="margin-bottom:9px">
+            <div class="sec-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>30 kunlik faollik</div>
+          </div>
+          <div class="hm-grid" id="heatmap"></div>
+          <div class="hm-legend">Kam <div style="display:flex;gap:3px">
+              <div class="hml" style="background:var(--surface3)"></div>
+              <div class="hml" style="background:#183828"></div>
+              <div class="hml" style="background:#1e5038"></div>
+              <div class="hml" style="background:#256845"></div>
+              <div class="hml" style="background:#34d399"></div>
+            </div> Ko'p</div>
+        </div>
+      </div>
+
+      <!-- REPORT -->
+      <div class="page" id="page-report">
+        <div class="topbar">
+          <div>
+            <h1>📊 Hisobot</h1>
+            <p>So'nggi 30 kunlik tahlil</p>
+          </div>
+        </div>
+        <div class="rpt-header">
+          <div class="rpt-icon">📈</div>
+          <div class="rpt-hd">
+            <h2>30 Kunlik Sermahsullik Hisoboti</h2>
+            <p id="reportRange"></p>
+          </div>
+        </div>
+        <div class="rpt-stats" id="rptStats"></div>
+        <div class="chart-card">
+          <div class="chart-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)"
+              stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <polyline points="8 17 8 13" />
+              <polyline points="12 17 12 9" />
+              <polyline points="16 17 16 11" />
+            </svg>Kunlik bajarilish grafigi</div>
+          <div class="chart-sub">Har kunda nechta odat bajarilgan (rang = foiz darajasi)</div>
+          <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--a2)"
+              stroke-width="2">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+              <polyline points="17 6 23 6 23 12" />
+            </svg>Foizli o'sish tendensiyasi</div>
+          <div class="chart-sub">Kunlik bajarilish foizi + 7-kunlik harakatlanuvchi o'rtacha</div>
+          <div class="chart-wrap"><canvas id="lineChart"></canvas></div>
+        </div>
+        <div id="bestHabitCard"></div>
+        <div class="sec-hd" style="margin-bottom:9px">
+          <div class="sec-title">✨ Tahlil ko'rsatkichlari</div>
+        </div>
+        <div class="insights-grid" id="insightsGrid"></div>
+        <div class="rpt-table">
+          <div class="sec-title" style="margin-bottom:13px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>&nbsp;Kunlik tafsilot</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Kun</th>
+                <th>Sana</th>
+                <th>Bajarildi</th>
+                <th>Foiz</th>
+                <th>Odatlar</th>
+              </tr>
+            </thead>
+            <tbody id="rptTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="page" id="page-settings">
+        <div class="topbar">
+          <div>
+            <h1>⚙️ Sozlamalar</h1>
+            <p>Profil va ilova sozlamalari</p>
+          </div>
+        </div>
+        <div
+          style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:22px;margin-bottom:13px">
+          <div class="sec-title" style="margin-bottom:14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>Profil</div>
+          <div
+            style="display:flex;align-items:center;gap:13px;margin-bottom:16px;padding:13px;background:var(--surface2);border-radius:12px;border:1px solid var(--border)">
+            <div
+              style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--a2));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0"
+              id="profAvatar">U</div>
+            <div>
+              <div style="font-weight:600;font-size:14px" id="profName">Foydalanuvchi</div>
+              <div style="font-size:12px;color:var(--text2)" id="profEmail">demo@habitflow.uz</div>
+            </div>
+          </div>
+          <button class="btn-ghost" onclick="logout()">Chiqish (Logout)</button>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:22px">
+          <div class="sec-title" style="margin-bottom:12px">⚠️ Xavfli zona</div>
+          <p style="font-size:12px;color:var(--text2);margin-bottom:13px">Barcha odatlar va tarixiy ma'lumotlar
+            o'chiriladi.</p>
+          <button onclick="clearAll()"
+            style="background:#1c0a0a;border:1px solid #4a1414;border-radius:11px;padding:9px 17px;color:#f87171;font-size:13px;cursor:pointer;font-family:inherit;transition:all .14s">Barcha
+            ma'lumotlarni o'chirish</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- HABIT MODAL -->
+  <div class="modal-ov" id="modalOv">
+    <div class="modal">
+      <div class="modal-title" id="modalTitle">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        Yangi odat
+      </div>
+      <div class="field"><label>Odat nomi</label><input type="text" id="inpName" placeholder="Masalan: Kitob o'qish"
+          maxlength="42"></div>
+      <div class="field"><label>Emoji</label>
+        <div class="epick-row" id="emojiPick"></div>
+      </div>
+      <div class="field"><label>Rang</label>
+        <div class="cpick-row" id="colorPick"></div>
+      </div>
+      <div class="field"><label>Kategoriya</label>
+        <select id="inpCat">
+          <option value="sog'liq">💚 Sog'liq</option>
+          <option value="o'qish">📚 O'qish</option>
+          <option value="sport">🏃 Sport</option>
+          <option value="moliya">💰 Moliya</option>
+          <option value="ijodkorlik">🎨 Ijodkorlik</option>
+          <option value="munosabat">🤝 Munosabat</option>
+          <option value="ruhiy">🧘 Ruhiy</option>
+        </select>
+      </div>
+      <div class="field"><label>Maqsad</label>
+        <select id="inpFreq">
+          <option value="Kunlik 1x">Kunlik — 1 marta</option>
+          <option value="Kunlik 2x">Kunlik — 2 marta</option>
+          <option value="Kunlik 3x">Kunlik — 3 marta</option>
+          <option value="Haftalik">Haftalik</option>
+        </select>
+      </div>
+      <div class="field"><label>Boshlanish sanasi</label><input type="date" id="inpStart"></div>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closeModal()">Bekor</button>
+        <button class="btn-save" onclick="saveHabit()">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="assets/js/habitflow.js"></script>
+</body>
+
+</html>
